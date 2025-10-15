@@ -48,6 +48,7 @@ TR_URL = f'http://container_tr:{os.getenv("TR_PORT")}'
 VIP_URL = f'http://container_vip:{os.getenv("VIP_PORT")}'
 
 
+FAVICON_DEFAULT = f'/usr/src/app/video/favicon.ico'
 IMAGE_DEFAULT = f'/usr/src/app/video/dragon.png'
 VIDEO_DEFAULT = f'/usr/src/app/video/napoli.mp4'
 
@@ -2281,16 +2282,11 @@ custom_html = """
     <meta name="description" content="FREE video/image/LLM AI! No Sign-Up. No monthly subscription.">
     <meta name="keywords" content="web application, e-commerce, social media marketing, bots, data analysis, hire coder, javascript, python, react, ai, nginx, laravel, linux">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/x-icon" href="/usr/src/app/video/favicon.ico">
 
     <style>
-        :root {
-            --primary-color: #ff6b6b;
-            --secondary-color: #4ecdc4;
-        }
-        
         .gradio-container {
-            background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+            background: #0b0f19;
         }
     </style>
 </head>
@@ -2640,7 +2636,7 @@ def create_app():
             with gr.TabItem("Video", id=3):
 
 
-                video_output = gr.Video(value=f'{VIDEO_DEFAULT}', label="Video", show_label=False, visible=True)
+                video_output = gr.Video(value=f'{VIDEO_DEFAULT}', label="Video", show_label=False, visible=False)
                 video_output_path = gr.Textbox(visible=False)
                 video_image_output = gr.Image(value=f'{IMAGE_DEFAULT}', label="Image", show_label=False, type="filepath", visible=False)
                 video_image_output_path = gr.Textbox(visible=False)
@@ -2709,6 +2705,10 @@ def create_app():
                     trellis_input,
                     trellis_input_path
                 ).then(
+                    lambda: gr.update(visible=False), 
+                    None, 
+                    trellis_input
+                ).then(
                     lambda: gr.update(visible=True), 
                     None, 
                     trells_output
@@ -2716,6 +2716,10 @@ def create_app():
                     trellis_generate,
                     trellis_input_path,
                     [trells_output,trellis_output_path]
+                ).then(
+                    lambda: gr.update(visible=True), 
+                    None, 
+                    trellis_input
                 )
 
             with gr.TabItem("VIP", id=5):
